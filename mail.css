@@ -1,0 +1,27 @@
+/* Message bodies and the compose editor. These are recolored with a filter and never given
+   the theme's fonts or colors: Chrome writes inherited styles into copied and edited text,
+   so anything set here could end up inside an email you send. The color below is the one
+   Gmail itself uses. */
+html[data-g24] body :is(.a3s, .Am.editable) { color: #222 !important; }
+html[data-g24] body .Am.editable { cursor: auto !important; }
+
+html[data-g24][data-g24-dark-mail] body :is(.a3s:not([data-g24-dark]), .Am.editable) {
+  background-color: transparent !important;
+  caret-color: #000 !important;
+  filter: invert(.93) hue-rotate(180deg) !important;
+}
+/* Blank white areas, found by surfaces.js, show the panel and grid behind them. */
+html[data-g24][data-g24-dark-mail] body .a3s:not([data-g24-dark]) [data-g24-clear] { background-color: transparent !important; }
+/* Pictures get the exact opposite filter, so they come out as they were sent. */
+html[data-g24][data-g24-dark-mail] body :is(.a3s:not([data-g24-dark]), .Am.editable) :is(img, video, canvas, [background], [style*="url("]) {
+  filter: hue-rotate(180deg) contrast(1.163) invert(1) !important;
+}
+html[data-g24][data-g24-dark-mail] body :is(.a3s, .Am.editable) :is([background], [style*="url("]) :is(img, video, canvas, [background], [style*="url("]) { filter: none !important; }
+/* An email that is dark already keeps its own colors. */
+html[data-g24][data-g24-dark-mail] body .a3s[data-g24-dark] { color: #cecece !important; }
+
+/* Original colors: a sheet of paper inside the panel. */
+html[data-g24]:not([data-g24-dark-mail]) body :is(.a3s, .Am.editable) {
+  padding: 12px 14px !important;
+  background-color: #fff !important;
+}

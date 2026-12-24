@@ -1,0 +1,297 @@
+/* Gmail // system24. Every rule is gated by data-g24 on <html>, so turning the theme off
+   restores Gmail at once. Class names are Gmail's own; surfaces.js covers what is not
+   named here. Palette values live at the top of hud.css. */
+
+/* Gmail's Material color tokens: most newer parts of the page follow these. */
+html[data-g24],
+html[data-g24] body,
+html[data-g24] body :is(.bkL, .qp) {
+  color-scheme: dark !important;
+  --gm3-sys-color-background: var(--g24-bg) !important;
+  --gm3-sys-color-background-rgb: 12, 12, 12 !important;
+  --gm3-sys-color-on-background: var(--g24-text) !important;
+  --gm3-sys-color-surface: var(--g24-bg) !important;
+  --gm3-sys-color-surface-rgb: 12, 12, 12 !important;
+  --gm3-sys-color-on-surface: var(--g24-text) !important;
+  --gm3-sys-color-on-surface-rgb: 206, 206, 206 !important;
+  --gm3-sys-color-surface-variant: var(--g24-raised) !important;
+  --gm3-sys-color-on-surface-variant: var(--g24-dim) !important;
+  --gm3-sys-color-on-surface-variant-rgb: 150, 150, 150 !important;
+  --gm3-sys-color-surface-dim: var(--g24-bg) !important;
+  --gm3-sys-color-surface-bright: var(--g24-raised) !important;
+  --gm3-sys-color-surface-container-lowest: var(--g24-bg) !important;
+  --gm3-sys-color-surface-container-low: var(--g24-panel) !important;
+  --gm3-sys-color-surface-container: var(--g24-panel) !important;
+  --gm3-sys-color-surface-container-high: var(--g24-raised) !important;
+  --gm3-sys-color-surface-container-highest: var(--g24-raised) !important;
+  --gm3-sys-color-primary: var(--g24-accent) !important;
+  --gm3-sys-color-on-primary: var(--g24-bg) !important;
+  --gm3-sys-color-primary-container: var(--g24-accent-soft) !important;
+  --gm3-sys-color-on-primary-container: var(--g24-accent) !important;
+  --gm3-sys-color-secondary: var(--g24-dim) !important;
+  --gm3-sys-color-on-secondary: var(--g24-bg) !important;
+  --gm3-sys-color-secondary-container: var(--g24-accent-soft) !important;
+  --gm3-sys-color-on-secondary-container: var(--g24-accent) !important;
+  --gm3-sys-color-tertiary: var(--g24-accent) !important;
+  --gm3-sys-color-on-tertiary: var(--g24-bg) !important;
+  --gm3-sys-color-tertiary-container: var(--g24-accent-soft) !important;
+  --gm3-sys-color-on-tertiary-container: var(--g24-accent) !important;
+  --gm3-sys-color-outline: #4a4a4a !important;
+  --gm3-sys-color-outline-variant: var(--g24-line) !important;
+  --gm3-sys-color-inverse-surface: var(--g24-raised) !important;
+  --gm3-sys-color-inverse-on-surface: var(--g24-text) !important;
+  --gm3-sys-color-inverse-primary: var(--g24-accent) !important;
+  --gm3-sys-color-surface-tint: transparent !important;
+}
+/* Embedded Google panels keep their own scheme; otherwise Chrome backs them with white. */
+html[data-g24] body iframe { color-scheme: light; }
+
+/* Marks from surfaces.js. Kept weaker than every named rule below. */
+:where(html[data-g24]) [data-g24-fix~="surface"] { background-color: var(--g24-panel) !important; border-color: var(--g24-line) !important; }
+:where(html[data-g24]) [data-g24-fix~="tint"] { background-color: var(--g24-accent-soft) !important; border-color: var(--g24-line) !important; }
+:where(html[data-g24]) [data-g24-fix~="over-before"]::before,
+:where(html[data-g24]) [data-g24-fix~="over-after"]::after { background-color: var(--g24-bg) !important; }
+:where(html[data-g24]) [data-g24-fix~="line"] { border-color: var(--g24-line) !important; }
+:where(html[data-g24]) [data-g24-fix~="text"] { color: var(--g24-text) !important; }
+:where(html[data-g24]) [data-g24-fix~="dim"] { color: var(--g24-dim) !important; }
+:where(html[data-g24]) [data-g24-fix~="link"] { color: var(--g24-accent) !important; }
+:where(html[data-g24]) [data-g24-fix~="fill"] { fill: var(--g24-dim) !important; }
+:where(html[data-g24]) [data-g24-fix~="mask"] { background-color: var(--g24-dim) !important; }
+/* Any one-color icon becomes light gray, whichever Gmail theme it was drawn for. */
+:where(html[data-g24]) [data-g24-fix~="icon"],
+:where(html[data-g24]) [data-g24-fix~="before"]::before,
+:where(html[data-g24]) [data-g24-fix~="after"]::after { filter: brightness(0) invert(.72) !important; }
+
+/* Page, type, and corners. */
+html[data-g24], html[data-g24] body { color: var(--g24-text); scrollbar-color: #4a4a4a transparent; }
+html[data-g24] { background: var(--g24-bg) !important; }
+html[data-g24] body,
+html[data-g24] body :is(.wl, .nH, .aeJ, .aeF, .AO, .Cp, .ae4, .aqk, .Bs, .G3, .adn, .gs, .h7, .ii.gt, .amn, .btDi4d, .l2, .aUx, .aic, .z0, .wT, .TK, .byl, .n3, .aim, .V8djrc) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html[data-g24] body :not(:where(.a3s, .a3s *, .editable, .editable *, i, .notranslate, [class*="material"], [class*="symbols"])) {
+  font-family: var(--g24-font) !important;
+  letter-spacing: normal !important;
+}
+html[data-g24] body :not(:where(.a3s, .a3s *, .editable, .editable *)),
+html[data-g24] body :not(:where(.a3s, .a3s *, .editable, .editable *))::before,
+html[data-g24] body :not(:where(.a3s, .a3s *, .editable, .editable *))::after { border-radius: 0 !important; }
+html[data-g24] body :focus-visible:not(input, textarea, .editable, tr, h2) { outline: 1px solid var(--g24-accent) !important; outline-offset: -1px; }
+html[data-g24] ::selection { background: var(--g24-accent); color: #0c0c0c; }
+
+/* First load. */
+html[data-g24] body #loading { background: var(--g24-bg) !important; color: var(--g24-dim) !important; }
+html[data-g24] body #loading #nlpt { background-color: var(--g24-line) !important; }
+html[data-g24] body #loading #nlpt::before { background-color: var(--g24-accent) !important; }
+
+/* Top bar and search. */
+html[data-g24] body :is(.w-asV, .aiw) { background: rgb(12 12 12 / .9) !important; border-bottom: 1px solid var(--g24-line); box-sizing: border-box; }
+html[data-g24] body :is(#gb, header[role="banner"]) { background-color: transparent !important; box-shadow: none !important; }
+html[data-g24] body img[src*="logo_gmail_lockup_default"] { filter: invert(1) hue-rotate(180deg) !important; }
+html[data-g24] body :is([role="banner"], form[role="search"]) svg { color: var(--g24-dim); }
+html[data-g24] body form[role="search"] {
+  background: rgb(12 12 12 / .9) !important;
+  border: 1px solid var(--g24-line) !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+html[data-g24] body form[role="search"]:is(:hover, :focus-within) { border-color: var(--g24-accent) !important; }
+html[data-g24] body form[role="search"] :is(input, button, table, td) { background-color: transparent !important; }
+html[data-g24] body form[role="search"] input { color: var(--g24-text) !important; caret-color: var(--g24-accent) !important; }
+html[data-g24] body :is(input, textarea)::placeholder { color: #7c7c7c !important; }
+html[data-g24] body :is(.gssb_c, .gssb_e, .gssb_m, .aRp) { background-color: var(--g24-bg) !important; color: var(--g24-text) !important; border-color: var(--g24-line) !important; }
+html[data-g24] body :is(.gssb_i, .gssb_m tr:hover) { background-color: var(--g24-accent-soft) !important; }
+/* The keyboard picker is a black picture with no usable name. */
+html[data-g24] body .d-Na-N-M7-JX.d-Na-J3 { filter: invert(.75) !important; }
+html[data-g24] body .H2 { background: transparent !important; color: var(--g24-dim) !important; border-color: var(--g24-line) !important; }
+html[data-g24] body .H2:is(:hover, .bws) { background: var(--g24-accent-soft) !important; color: var(--g24-accent) !important; border-color: var(--g24-accent) !important; }
+
+/* Folder list and app rail. */
+html[data-g24] body :is(.aeN, [role="navigation"]) { background-color: rgb(12 12 12 / .82) !important; }
+html[data-g24] body :is(.aeN, [role="navigation"]) :is(.aeN, [role="navigation"]) { background-color: transparent !important; }
+html[data-g24] body .T-I.T-I-KE.L3 {
+  background: var(--g24-accent-soft) !important;
+  color: var(--g24-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--g24-accent) !important;
+  text-transform: uppercase;
+  font-weight: 600 !important;
+}
+html[data-g24] body .T-I.T-I-KE.L3:hover { box-shadow: inset 0 0 0 1px var(--g24-accent), 0 0 24px color-mix(in srgb, var(--g24-accent) 28%, transparent) !important; }
+html[data-g24] body .TO { background-color: transparent !important; }
+html[data-g24] body :is(.TO .n0, .CJ, .CK, .aAv, .aWk) { color: var(--g24-text) !important; font-size: 13px !important; }
+html[data-g24] body .bsU { color: var(--g24-accent) !important; font-size: 12px !important; }
+html[data-g24] body :is(.TO, .CL, .ah9):is(:hover, .NQ) { background-color: var(--g24-panel) !important; box-shadow: inset 0 0 0 1px var(--g24-line) !important; }
+html[data-g24] body :is(.TO.nZ, .TO.ol) { background-color: var(--g24-accent-soft) !important; box-shadow: inset 0 0 0 1px var(--g24-accent) !important; }
+html[data-g24] body :is(.TO.nZ, .TO.ol) :is(.n0, .bsU) { color: var(--g24-accent) !important; font-weight: 600 !important; }
+
+/* Collapsed sidebar: Gmail pins the count to the right edge of the row, over the icon.
+   Shift it out beside the icon, in the short form surfaces.js prepares ("3.6k"). */
+html[data-g24] body .TO .bsU[data-g24-rail][data-g24-count] {
+  width: auto !important;
+  min-width: 0 !important;
+  height: 13px !important;
+  padding: 0 3px !important;
+  font-size: 0 !important;
+  line-height: 13px !important;
+  background: var(--g24-accent) !important;
+  transform: translateX(calc(100% - 10px));
+}
+html[data-g24] body .TO .bsU[data-g24-rail][data-g24-count]::before { content: attr(data-g24-count); color: #0c0c0c; font-size: 9px; font-weight: 700; }
+
+/* The mailbox: a framed panel with accent brackets on opposite corners. */
+html[data-g24] body .bkK > .nH {
+  --mark: linear-gradient(var(--g24-accent), var(--g24-accent));
+  --edge: linear-gradient(var(--g24-line), var(--g24-line));
+  background:
+    var(--mark) left top / 14px 2px no-repeat,
+    var(--mark) left top / 2px 14px no-repeat,
+    var(--mark) right bottom / 14px 2px no-repeat,
+    var(--mark) right bottom / 2px 14px no-repeat,
+    var(--edge) left top / 100% 1px no-repeat,
+    var(--edge) left top / 1px 100% no-repeat,
+    var(--edge) right bottom / 100% 1px no-repeat,
+    var(--edge) right bottom / 1px 100% no-repeat,
+    rgb(12 12 12 / var(--g24-panel-alpha, 60%)) !important;
+  box-shadow: none !important;
+}
+
+/* Toolbar above the list. */
+html[data-g24] body :is(.G-atb, .aeH, .aqK) { background: transparent !important; border-color: var(--g24-line) !important; box-shadow: none !important; }
+/* Checkboxes are black pictures whose state Gmail swaps. */
+html[data-g24] body .T-Jo { filter: brightness(0) invert(.72) !important; }
+html[data-g24] body :is(.Dj, .Di, .ar5, .h0) { color: var(--g24-dim) !important; font-size: 12px !important; }
+html[data-g24] body :is(.T-I-ax7, .J-J5-Ji.T-I) { box-shadow: none; }
+html[data-g24] body :is(.T-I-ax7, .bqX, .J-Z-I, .J-Z-M-I, .aap, .ajz):hover::before { background-color: rgb(255 255 255 / .12) !important; }
+html[data-g24] body :is(.T-I-ax7, .T-I-JW, .T-I-KO) { background-color: transparent !important; color: var(--g24-text) !important; }
+
+/* Category tabs read as [BADGES]. */
+html[data-g24] body .aKh { border-bottom: 1px solid var(--g24-line) !important; }
+html[data-g24] body .aAy .aKz { color: var(--g24-dim) !important; font-size: 12px !important; font-weight: 600 !important; text-transform: uppercase; }
+html[data-g24] body .aAy .aKz::before { content: "["; color: var(--g24-accent); }
+html[data-g24] body .aAy .aKz::after { content: "]"; color: var(--g24-accent); }
+html[data-g24] body .aRz:hover { background-color: var(--g24-panel) !important; }
+html[data-g24] body .aAy[aria-selected="true"] { background-color: var(--g24-accent-soft) !important; }
+html[data-g24] body .aAy[aria-selected="true"] .aKz { color: var(--g24-accent) !important; }
+html[data-g24] body .aAy[aria-selected="true"]::before { background-color: var(--g24-accent) !important; }
+
+/* Message list: read rows sit on the grid, unread rows are raised with an accent edge. */
+html[data-g24] body tr.zA {
+  background-color: transparent !important;
+  color: var(--g24-dim) !important;
+  border-color: var(--g24-line) !important;
+  box-shadow: inset 0 -1px 0 #242424 !important;
+}
+html[data-g24] body tr.zA :is(.yX, .yW, .y6, .bog, .bqe) { color: #a9a9a9 !important; font-size: 13px !important; }
+html[data-g24] body tr.zA :is(.y2, .Zt) { color: #7c7c7c !important; font-size: 13px !important; }
+html[data-g24] body tr.zA .xW { color: var(--g24-dim) !important; }
+html[data-g24] body tr.zA .xW span { font-size: 11.5px !important; }
+html[data-g24] body tr.zA.zE { background-color: rgb(255 255 255 / .05) !important; box-shadow: inset 2px 0 0 var(--g24-accent), inset 0 -1px 0 #242424 !important; }
+html[data-g24] body tr.zA.zE :is(.yX, .yW, .y6, .bog, .bqe) { color: var(--g24-bright) !important; }
+html[data-g24] body tr.zA.zE .xW span { color: var(--g24-accent) !important; }
+html[data-g24] body tr.zA:hover { background-color: var(--g24-accent-soft) !important; box-shadow: inset 2px 0 0 var(--g24-accent), inset 0 0 0 1px var(--g24-line) !important; }
+html[data-g24] body tr.zA.x7 { background-color: color-mix(in srgb, var(--g24-accent) 20%, #0c0c0c) !important; box-shadow: inset 3px 0 0 var(--g24-accent), inset 0 -1px 0 #242424 !important; }
+html[data-g24] body tr.zA:is(.x7, :hover) :is(.y2, .Zt) { color: #a9a9a9 !important; }
+html[data-g24] body tr.zA .boq { color: #ff8080 !important; }
+html[data-g24] body :is(.brd, .brg) { background-color: transparent !important; color: var(--g24-text) !important; }
+html[data-g24] body .brc { background-color: var(--g24-panel) !important; color: var(--g24-text) !important; border-color: var(--g24-line) !important; box-shadow: inset 0 0 0 1px var(--g24-line) !important; }
+html[data-g24] body .brc:hover { box-shadow: inset 0 0 0 1px var(--g24-accent) !important; }
+html[data-g24] body :is(.TC, .TD, .ya, .aRs, .aRv) { background-color: transparent !important; color: var(--g24-dim) !important; }
+html[data-g24] body :is(.md, .ma, .mb, .l6, .l8, .l9, .aiD) { color: var(--g24-dim) !important; }
+
+/* Open conversation. */
+html[data-g24] body .hP { color: var(--g24-bright) !important; font-size: 20px !important; font-weight: 600 !important; }
+html[data-g24] body .hP::after {
+  content: "";
+  display: inline-block;
+  width: .55em;
+  height: 1em;
+  margin-inline-start: .35em;
+  vertical-align: -.12em;
+  background: var(--g24-accent);
+  animation: g24-blink 1.1s steps(1) infinite;
+}
+@keyframes g24-blink { 50%, to { opacity: 0; } }
+html[data-g24]:not([data-g24-motion]) body .hP::after { animation: none; }
+html[data-g24] body :is(.gD, .gD span, .qu) { color: var(--g24-bright) !important; }
+html[data-g24] body :is(.go, .g3, .g2, .hb, .iw, .gK) { color: var(--g24-dim) !important; font-size: 12px !important; }
+/* Mail scrolls underneath bars that stick to the edge, so those need a solid back. */
+html[data-g24] body :is(.amn, [data-g24-fix][data-g24-fix][data-g24-fix~="sticky"]) { background-color: var(--g24-bg) !important; border-color: var(--g24-line) !important; box-shadow: none !important; }
+html[data-g24] body :is(.iA.g6, .iA.g6 span) { color: var(--g24-dim) !important; }
+html[data-g24] body :is(.adn, .kv, .kQ, .h7, .adx) { border-color: var(--g24-line) !important; }
+html[data-g24] body :is(.kv, .kQ):hover { background-color: var(--g24-panel) !important; }
+html[data-g24] body :is(.ajA, .ajC, .ajC td, .ajC span) { color: var(--g24-text) !important; }
+html[data-g24] body .ajR { background-color: var(--g24-raised) !important; border: 1px solid var(--g24-line) !important; }
+html[data-g24] body .ams {
+  background-color: var(--g24-bg) !important;
+  color: var(--g24-text) !important;
+  border: 1px solid var(--g24-line) !important;
+  box-shadow: none !important;
+}
+html[data-g24] body .ams:hover { background-color: var(--g24-accent-soft) !important; color: var(--g24-accent) !important; border-color: var(--g24-accent) !important; }
+html[data-g24] body .aZo :is(.aQy, .aSG, .aYy, .aYv) { background-color: var(--g24-panel) !important; color: var(--g24-text) !important; border-color: var(--g24-line) !important; }
+html[data-g24] body .aZo :is(.aV3, .aYp, .aQA, .aYz, .SaH2Ve) { color: var(--g24-text) !important; }
+
+/* Compose window and inline reply. */
+html[data-g24] body div.AD {
+  border: 1px solid var(--g24-accent) !important;
+  box-shadow: 0 0 42px color-mix(in srgb, var(--g24-accent) 12%, transparent), 0 24px 64px rgb(0 0 0 / .8) !important;
+}
+html[data-g24] body :is(.M9, .AD, .aoI, .I5, .aaZ, .Ap, .IG, .aC2, .aC3, .aoP) { background-color: var(--g24-bg) !important; color: var(--g24-text) !important; border-color: var(--g24-line) !important; }
+html[data-g24] body :is(.Hy, .aYF, .Hy .m, .l.m) { background-color: var(--g24-accent-soft) !important; color: var(--g24-accent) !important; }
+html[data-g24] body :is(.Hp, .aYF) { font-weight: 600 !important; }
+html[data-g24] body :is(.aoD, .anm, .wO, .vO, .GS, .aDj, .aDi, .aDg, .btC, .aDh, .qz, .fX, .aoX, input.aoT, textarea.aoT, .agP) { background-color: transparent !important; color: var(--g24-text) !important; border-color: var(--g24-line) !important; }
+html[data-g24] body :is(.gO, .gQ, .oL, .aB) { color: var(--g24-dim) !important; }
+html[data-g24] body :is(.agh, .aGb, .afV, .ahz, .vR) { background-color: transparent !important; color: var(--g24-text) !important; }
+html[data-g24] body :is(.afV, .ahz) { border-color: #4a4a4a !important; }
+html[data-g24] body :is(.afC, .afA, .agJ) { background-color: var(--g24-bg) !important; color: var(--g24-text) !important; border-color: var(--g24-line) !important; }
+html[data-g24] body .agJ:is(:hover, .bjE) { background-color: var(--g24-accent-soft) !important; }
+html[data-g24] body .J-Z { background-color: var(--g24-panel) !important; color: var(--g24-text) !important; border: 1px solid var(--g24-line) !important; box-shadow: none !important; }
+html[data-g24] body .T-I-atl {
+  background: var(--g24-accent-soft) !important;
+  color: var(--g24-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--g24-accent) !important;
+  font-weight: 600 !important;
+}
+html[data-g24] body .T-I-atl:hover { background: var(--g24-accent) !important; color: #0c0c0c !important; }
+
+/* Menus, dialogs, tooltips, and notifications share one sharp frame. */
+html[data-g24] body :is(.J-M, .SK, .Kj-JD, .aM7, .ajA, [role="menu"], [role="listbox"], [role="dialog"][aria-modal="true"], [role="alertdialog"], .bAp .vh, .T-ays-iP, [role="tooltip"]) {
+  background-color: var(--g24-bg) !important;
+  color: var(--g24-text) !important;
+  border: 1px solid #4a4a4a !important;
+  box-shadow: 0 12px 36px rgb(0 0 0 / .7) !important;
+}
+html[data-g24] body :is(.J-N, .J-N-Jz, .J-LC, .J-LC-Jz, .J-JK, .J-JK-Jz, .J-awr, .asc) { background-color: transparent !important; color: var(--g24-text) !important; }
+html[data-g24] body :is(.J-N, .J-LC, .J-JK, [role="menuitem"], [role="option"]):is(:hover, .J-N-JT, .J-LC-JT, .J-JK-JT, :focus-visible) { background-color: var(--g24-accent-soft) !important; }
+html[data-g24] body .J-N-JT .J-N-Jz { color: var(--g24-accent) !important; }
+html[data-g24] body :is(.J-N-JE, .J-N-JE .J-N-Jz) { color: #666 !important; }
+html[data-g24] body :is(.J-Kh, hr) { border-color: var(--g24-line) !important; }
+html[data-g24] body .bAp .vh { border-color: var(--g24-accent) !important; }
+html[data-g24] body .bAp .vh :is(.ad, .a8k, .bBf) { color: var(--g24-accent) !important; }
+
+/* Settings, forms, and dialogs. */
+html[data-g24] body :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea):not(:where(.a3s *, .editable *, form[role="search"] *, .aoT, .agP, .Ak)) {
+  background-color: var(--g24-panel) !important;
+  color: var(--g24-text) !important;
+  border-color: var(--g24-line) !important;
+}
+html[data-g24] body input:is([type="checkbox"], [type="radio"]) { accent-color: var(--g24-accent); }
+html[data-g24] body :is(.r4, .alO, .IU, .dt) { background-color: transparent !important; color: var(--g24-text) !important; }
+html[data-g24] body .IU { background-color: var(--g24-bg) !important; border-inline-start: 1px solid var(--g24-line); }
+html[data-g24] body :is(.r4, .alO) :is(td, tr, .rZ) { border-color: var(--g24-line) !important; }
+html[data-g24] body .r4 :is(select, textarea, button, input:not([type="checkbox"], [type="radio"])) { padding: 5px 8px; border: 1px solid #4a4a4a !important; }
+html[data-g24] body .r4 :is(button, input[type="button"], input[type="submit"]) { background-color: var(--g24-panel) !important; color: var(--g24-text) !important; }
+html[data-g24] body .r4 :is(button, select, input):is(:hover, :focus) { border-color: var(--g24-accent) !important; }
+html[data-g24] body :is(.fY, .f1, .fZ) { background-color: transparent !important; }
+html[data-g24] body :is(.f1, .fZ) .f0 { color: var(--g24-dim) !important; }
+html[data-g24] body .fZ { box-shadow: inset 0 -2px 0 var(--g24-accent) !important; }
+html[data-g24] body :is(.fZ .f0, .r4 .e, .r4 .sA, .r4 .el, .alP) { color: var(--g24-accent) !important; }
+
+/* Side panel strip, and the two Google panels known to be always light. */
+html[data-g24] body :is(.bAw, .brC-aT5-aOt-Jw, .brC-brG) { background-color: rgb(12 12 12 / .82) !important; border-color: var(--g24-line) !important; }
+html[data-g24] body :is(iframe[id^="I__HC_"], iframe[src*="contacts.google.com/widget/companion"]) { background-color: #fff !important; filter: invert(.93) hue-rotate(180deg) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-g24] body .hP::after { animation: none; }
+}
