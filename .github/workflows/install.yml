@@ -1,0 +1,30 @@
+name: Test installers
+
+on:
+  push:
+    branches: [main]
+    paths: [install.ps1, install.sh, test-install.sh, .github/workflows/install.yml]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, shell: powershell, script: install.ps1 }
+          - { os: windows-latest, shell: pwsh, script: install.ps1 }
+          - { os: macos-latest, shell: sh, script: install.sh }
+          - { os: ubuntu-latest, shell: sh, script: install.sh }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh test-install.sh ${{ matrix.shell }} ${{ matrix.script }}

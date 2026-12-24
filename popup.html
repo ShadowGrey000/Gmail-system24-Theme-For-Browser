@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gmail // system24</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0c0c0c; --panel:#141414; --line:#323232; --text:#cecece; --dim:#969696; --accent:#79c7d6; --accent-bg:#203338; }
+    :root[data-g24-accent="red"] { --accent:#ff4545; --accent-bg:#351c1c; }
+    :root[data-g24-accent="green"] { --accent:#50c878; --accent-bg:#183123; }
+    :root[data-g24-accent="purple"] { --accent:#b388ff; --accent-bg:#281f38; }
+    :root[data-g24-accent="amber"] { --accent:#ffab40; --accent-bg:#362614; }
+    * { box-sizing:border-box; }
+    body { width:360px; margin:0; padding:16px; background:var(--bg); color:var(--text); font:13px "Cascadia Mono","DM Mono",Consolas,monospace; }
+    h1 { margin:0 0 12px; padding:0 0 10px; border-bottom:1px solid var(--line); color:var(--accent); font-size:15px; font-weight:600; }
+    label { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:12px 0; }
+    input { width:17px; height:17px; margin:0; accent-color:var(--accent); }
+    input[type="range"] { display:block; width:100%; margin:-4px 0 14px; }
+    output { color:var(--accent); }
+    select { padding:6px 8px; border:1px solid var(--line); border-radius:0; background:var(--panel); color:var(--text); font:inherit; }
+    select:is(:hover, :focus-visible) { border-color:var(--accent); background:var(--accent-bg); outline:none; }
+    input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    label:has(:disabled) { color:var(--dim); }
+    fieldset { margin:12px 0; padding:2px 12px; border:1px solid var(--line); }
+    legend { padding:0 6px; color:var(--dim); }
+    #status { min-height:20px; margin:8px 0 0; color:var(--accent); line-height:1.55; }
+    h1 small { float:right; color:var(--dim); font-size:11px; font-weight:400; line-height:20px; }
+    .tag { color:var(--dim); }
+  </style>
+</head>
+<body>
+  <h1>Gmail <span class="tag">// system24</span> <small id="version"></small></h1>
+  <label><span>Theme enabled</span><input id="enabled" type="checkbox"></label>
+  <label><span>Accent</span><select id="accent"><option value="cyan">Cyan</option><option value="red">Red</option><option value="green">Green</option><option value="purple">Purple</option><option value="amber">Amber</option></select></label>
+  <label><span>Dark email contents</span><input id="darkMail" type="checkbox"></label>
+  <label for="transparency"><span>Background transparency</span><output id="amount" for="transparency"></output></label>
+  <input id="transparency" type="range" min="0" max="100" step="5">
+  <fieldset><legend>HUD</legend>
+    <label><span>Moving background</span><input id="motion" type="checkbox"></label>
+    <label><span>Keep moving when unfocused</span><input id="unfocused" type="checkbox"></label>
+    <label><span>Accent cursor and trail</span><input id="cursor" type="checkbox"></label>
+  </fieldset>
+  <p id="status" role="status"></p>
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
