@@ -49,7 +49,11 @@ param([switch]$Uninstall)
     New-Item -ItemType Directory -Path $work | Out-Null
     try {
         $zip = Join-Path $work 'release.zip'
-        Invoke-WebRequest -UseBasicParsing -Uri "$releases/download/$tag/Gmail-system24-$version.zip" -OutFile $zip
+        $url = "$releases/download/$tag/Gmail-system24-$version.zip"
+        Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip
+        Invoke-WebRequest -UseBasicParsing -Uri "$url.sha256" -OutFile "$zip.sha256"
+        $expected = ([IO.File]::ReadAllText("$zip.sha256") -split '\s')[0]
+        if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { throw 'The download does not match its checksum. Run this again.' }
         Expand-Archive -LiteralPath $zip -DestinationPath $work
         $new = Join-Path $work 'Gmail-system24'
         if ((Get-Version $new) -ne $version) { throw 'The download is not complete. Run this again.' }
