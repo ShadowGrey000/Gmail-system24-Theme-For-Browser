@@ -39,7 +39,11 @@ main() {
     # Next to the folder, so the finished copy can be moved into place in one step.
     work=$(mktemp -d "$folder.new-XXXXXX")
     trap 'rm -rf "$work"' EXIT
-    curl -fsSL "$releases/download/$tag/Gmail-system24-$version.zip" -o "$work/release.zip"
+    url=$releases/download/$tag/Gmail-system24-$version.zip
+    curl -fsSL "$url" -o "$work/release.zip"
+    # Every release needs this .sha256 file next to its ZIP. Make it with: sha256sum <zip> > <zip>.sha256
+    expected=$(curl -fsSL "$url.sha256" | cut -d ' ' -f 1)
+    [ "$expected" ] && [ "$(sha256_of "$work/release.zip")" = "$expected" ] || fail 'The download does not match its checksum. Run this again.'
     if command -v unzip >/dev/null; then
         unzip -q "$work/release.zip" -d "$work"
     elif command -v python3 >/dev/null; then
@@ -69,6 +73,10 @@ EOF
 }
 
 fail() { echo "$1" >&2; exit 1; }
+
+sha256_of() {
+    if command -v sha256sum >/dev/null; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d ' ' -f 1
+}
 
 # The version in a folder of this extension, or nothing for any other folder.
 version_of() {
