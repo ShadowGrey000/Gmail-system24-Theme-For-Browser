@@ -116,4 +116,6 @@ To change colors, edit the `--g24-*` values at the top of `hud.css`, then reload
 
 ## License
 
-[Personal use terms](LICENSE). The look is inspired by refact0r's [system24](https://github.com/refact0r/system24); none of its code is included. Not affiliated with Google or the original system24 author.
+Copyright © 2026 ShadowGrey000. All Rights Reserved. Free for personal, non-commercial use. See [LICENSE](LICENSE) for details.
+
+The look is inspired by refact0r's [system24](https://github.com/refact0r/system24); none of its code is included. Not affiliated with Google or the original system24 author.
